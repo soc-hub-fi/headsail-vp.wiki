@@ -14,6 +14,16 @@
     - HPC configurations are available via global map at  `HPC_config`
   - SDRAM len (truncated) is `0x6000_0000`
 
+## SysCtrl internals
+
+We noticed that SysCtrl also has some peculiarities with regard to its memory map. Example: SysCtrl private bank.
+
+- When SysCtrl is the initiator, it uses the "Internal Address Map" (`0x1c00_0000`)
+- When anything but HPC is the initiator, the "External Address Map" is to be used (`0xff94_2000`)
+- When HPC is the initiator, we use both externals at the same time, i.e. SysCtrl external memory map + HPC external access bit (`0x1_ff94_2000`).
+
+[Internal Excel](https://tuni.sharepoint.com/:x:/r/sites/TG-SoC-Hub/_layouts/15/Doc.aspx?sourcedoc=%7BC5EB5E21-668C-430C-8E17-7BD5CFB663D6%7D&file=SysCtrl_Memory_Translation.xlsx&action=default&mobileredirect=true) describing the internal & external memory maps.
+
 ## Implementation on Renode (hardware view)
 
 - common.repl
